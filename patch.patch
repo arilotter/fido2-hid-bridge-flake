@@ -1,0 +1,22 @@
+diff --git fido2_hid_bridge/ctap_hid_device.py fido2_hid_bridge/ctap_hid_device.py
+index 1c293ff..59f4ed7 100644
+--- fido2_hid_bridge/ctap_hid_device.py
++++ fido2_hid_bridge/ctap_hid_device.py
+@@ -2,6 +2,7 @@ import logging
+ import time
+ from enum import IntEnum
+ from random import randint
++import traceback
+ from typing import Optional, Callable, Dict, Tuple, List
+ 
+ from uhid import UHIDDevice, _ReportType, AsyncioBlockingUHID, Bus
+@@ -362,7 +363,8 @@ class CTAPHIDDevice:
+                 self.send_error(channel, 0x01)
+                 return
+         except Exception as e:
+-            logging.warning(f"Error: {e}")
++            error_msg = traceback.format_exc()
++            logging.warning(f"Error: {e}\n{error_msg}")
+             self.send_error(channel, 0x7F)
+             self._close_pcsc_connection()
+             return

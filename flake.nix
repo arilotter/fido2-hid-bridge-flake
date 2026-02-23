@@ -57,6 +57,9 @@
             chmod -R +w $out/
             cp ${./pyproject.toml} $out/pyproject.toml
             cp ${./uv.lock} $out/uv.lock
+            cd $out
+            # better errors
+            patch -u -p0 < ${./patch.patch}
           '';
           workspace = uv2nix.lib.workspace.loadWorkspace { workspaceRoot = source; };
           overlay = workspace.mkPyprojectOverlay { sourcePreference = "wheel"; };
