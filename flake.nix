@@ -111,6 +111,7 @@
           };
 
           config = lib.mkIf cfg.enable {
+            services.pcscd.enable = lib.mkDefault true;
             systemd.services.fido2-hid-bridge = {
               description = "FIDO2 to HID bridge";
               after = [

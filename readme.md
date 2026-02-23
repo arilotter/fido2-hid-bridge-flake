@@ -20,10 +20,7 @@ Now you can use your smart card for 2fa in your browser!
         modules = [
           inputs.fido2-hid-bridge.nixosModule
           {
-            services = {
-                pcscd.enable = true;
-                fido2-hid-bridge.enable = true;
-            };
+            services.fido2-hid-bridge.enable = true;
           }
         ];
       };
