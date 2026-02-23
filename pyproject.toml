@@ -1,0 +1,12 @@
+[project]
+name = "fido2-hid-bridge"
+version = "0.1.0"
+description = ""
+authors = [{ name = "Bryan Jacobs", email = "b@q3q.us" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["uhid==0.0.1", "pyscard==2.3.1", "fido2[pcsc]>=2.1.1"]
+
+
+[project.scripts]
+fido2-hid-bridge = "fido2_hid_bridge.bridge:main"
